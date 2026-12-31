@@ -1,0 +1,120 @@
+1. Course objective
+
+The course teaches two interconnected technologies:
+- Verse: A programming language used for gameplay programming.
+- Scene Graph: An Entity Component System (ECS) architecture intended to replace the traditional Actor-based approach in Unreal Engine, according to the course introduction.
+
+The practical goal is to learn both technologies by building a dungeon crawler / puzzle platformer featuring traps, puzzles, hazards, and enemies. The course uses UEFN (Unreal Editor for Fortnite), but the instructor's stated objective is to teach concepts transferable to Unreal Engine 6.
+
+2. Scene Graph fundamentals
+
+Core concepts:
+-> Concept	Meaning
+-> Entity	An object placed in a level.
+-> Component	Gives an entity specific functionality.
+->Prefab	A reusable assembly of entities and components.
+
+Important idea: Instead of creating one large object responsible for everything, functionality can be divided into independent components and assembled together. The course will introduce creating Verse components, logging, debug shapes, variables, functions, and accessing other entities and their transforms.
+
+3. Verse programming fundamentals
+
+The course introduces the following programming concepts:
+- Variables and functions.
+- Exposing variables to the editor's Details panel.
+- Failure-based control flow.
+- Structs for packaging related data.
+- Classes for more powerful and customizable objects.
+- Modules and reusable utility functions.
+- Transforms and mathematical operations.
+Remember: The course progresses from basic language syntax to building reusable gameplay components.
+
+4. Gameplay systems you'll build
+This is the practical heart of the course.
+
+**Damage Volume
+- Detect player overlaps.
+- Apply damage.
+- Repeat damage periodically.
+- Introduce Verse asynchronous behavior.
+
+**Movement Systems
+- Move objects and floating platforms.
+- Create pressure plates.
+- Trigger other entities.
+- Build customizable movement using classes and transforms.
+- Implement reversible movement.
+
+**Traps and Animations
+- Skeletal meshes, rigging and skinning.
+- Sequencer animations.
+- Play skeletal mesh animations through Verse.
+- Spatial queries and collision hitboxes.
+
+**Projectile Systems
+- Spawn entities and prefabs.
+- Projectile movement.
+- Hit detection and explosions.
+- Sound effects and damage.
+- Self-destruction after impact.
+
+**Advanced Puzzle Mechanics
+- Change material parameters.
+- Create energy orbs and energy-transfer puzzles.
+- Respond to player input.
+- Send and receive custom events.
+- Create unlockable doors.
+- Control Niagara system parameters.
+
+**Advanced Movement and Logic
+- Parallel asynchronous processes.
+- Reversible pressure plates.
+- Activate and deactivate functionality.
+- Expand the activatable interface.
+
+5. Important architectural concepts
+
+These are particularly important because they go beyond simply making individual gameplay mechanics.
+-> Concept	What it accomplishes
+-> Tags	        Identify and find entities without depending on their specific identity.
+-> Structs	Package related data together.
+-> Classes	Build more powerful, customizable objects.
+-> Scene Events	Send signals through the Scene Graph and pass payload data.
+-> Interfaces	Allow different components to respond to the same functionality request.
+-> Modules	Organize reusable functions and utilities.
+-> Concurrency	Run multiple asynchronous processes.
+
+The most important architectural principle: Modularity
+The instructor repeatedly emphasizes creating components that are:
+- Independent of one another.
+- Reusable across different entities.
+- Able to communicate without knowing the specific implementation of other components.
+- Combinable through prefabs to create complex gameplay systems.
+
+Example from the course:
+A pressure plate activates a projectile spawner through an activatable interface.
+The pressure plate doesn't need to know anything about projectile spawning. It simply calls activate() on the selected activatable component.
+This allows the same projectile spawner to be activated by other mechanisms without modifying its implementation.
+
+6. Objectives and system architecture
+
+The course eventually builds an objective system.
+- An objective component can be attached to different entities.
+- Multiple objectives can serve as requirements for unlocking something.
+- Objectives can be activated for different reasons.
+- The architecture supports puzzles with multiple combinations.
+
+The instructor also highlights that the same architecture could be adapted for:
+- Quest systems.
+- Crafting systems.
+- Level-up and progression systems.
+This demonstrates the value of modular and anonymous gameplay architecture.
+
+7. Fortnite-specific content (optional)
+The final chapter introduces built-in Fortnite devices and gameplay elements:
+- Zombie creatures.
+- Fortnite weapons.
+- Swimmable water.
+- Medkits and shield potions.
+- Teleporters.
+- Chickens.
+This section can be skipped if your objective is focusing exclusively on transferable Verse and Scene Graph concepts.
