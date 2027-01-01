@@ -1,0 +1,157 @@
+Scene Graph — Core Concepts and Architecture
+
+1. What is Scene Graph?
+
+Scene Graph is an Entity Component System (ECS) composed of:
+- Entities: Basic objects in a scene.
+- Components: Give entities data and functionality.
+- Entity Hierarchy: Organizes entities into parent-child relationships.
+All entities belong to one unified structure rooted at the Simulation Entity, which is the topmost entity.
+
+Important rules:
+- Every entity has a parent except the Simulation Entity.
+- Entities can be added to other entities.
+- The Scene Graph keeps track of all entities in the scene.
+
+2. Entities and Components
+
+An entity by itself is very basic. It doesn't automatically possess visual representation, audio, particle systems, or even a transform.
+
+Components provide these capabilities.
+-> Component			Responsibility
+-> Transform			Location, rotation, and scale.
+-> Mesh	        		Visual geometry.
+-> Light			Lighting functionality.
+-> Particle System		Visual effects.
+-> Custom Verse Component	User-defined gameplay functionality.
+
+Important rules:
+1. An entity without a Transform Component doesn't have a transform.
+2. An entity can only have one component of each type.
+3. Components provide both data and functionality.
+4. Custom gameplay behavior can be implemented through Verse-authored components.
+
+Example: A torch
+A torch can be composed of:
+- An Entity representing the torch.
+- A Transform Component.
+- A Mesh Component.
+- A Particle Component for fire.
+- A Light Component for illumination.
+
+3. Entity Hierarchies
+
+Problem: What if an object needs multiple components of the same type?
+For example, a door consisting of a door mesh, a frame mesh, and two torches.
+Door Root Entity has a transform component
+-> Door mesh
+-> Torch 1
+-> Torch 2
+Since an entity can only have one component of each type, the solution is to create an entity hierarchy.
+Each child entity can have its own components.
+Key takeaway: Entity hierarchies allow us to compose complex objects from smaller entities, each with its own functionality.
+
+4. Prefabs
+
+A Prefab packages an entity hierarchy into a reusable structure.
+The topmost entity represents the prefab itself.
+
+Prefabs allow us to:
+- Reuse entity hierarchies.
+- Place multiple copies into a scene.
+- Override properties of individual instances.
+- Change their structure.
+- Add entities and components.
+- Save customized overrides as new prefabs.
+
+Important distinction:
+- Entity Hierarchy = How entities are organized.
+- Prefab = A reusable package of that hierarchy.
+
+5. Entity Capabilities and Navigation
+
+Entities have several built-in capabilities that allow them to interact with and navigate the Scene Graph.
+-> Capability			Description
+-> Simulation Entity access	Access the root entity.
+-> Owning Entity access		Access the entity that owns a component.
+-> Descendant search		Find all entities below the current entity.
+-> Ancestor search		Find all entities above the current entity.
+-> Tag search			Find entities using specific tags.
+-> Component-type search	Find entities containing a specific component type.
+-> Component retrieval		Retrieve all components belonging to an entity.
+
+Additional details:
+- Ancestor and descendant searches return arrays of entities.
+- Searching descendants from the Simulation Entity returns all entities in the scene.
+- Searches can target entities with specific tags or component types.
+
+Why is this useful?
+A component doesn't need to know every entity in advance. It can search the hierarchy to find the entities it needs.
+
+6. Runtime Entity Creation
+Scene Graph also supports dynamic entity creation.
+
+Entities can be:
+- Created while the game is running.
+- Added to other entities.
+- Added directly to the Simulation Entity if there is no specific parent.
+This allows gameplay systems to construct and modify entity hierarchies dynamically.
+
+7. Scene Graph Development Workflow
+
+A. Create Entity Hierarchies -> Organize entities and their components.
+B. Create Prefabs -> Package hierarchies into reusable structures.
+C. Reuse Prefabs -> Place and customize multiple instances.
+D. Compose Game Experiences -> Combine entities and Verse-authored components to build complex levels and gameplay.
+
+8. Scene Graph vs. Unreal Engine 5 Actor System
+
+The instructor emphasizes that Entities and Actors are two separate systems.
+-> Scene Graph					Traditional Actor System
+-> Uses Entities.				Uses Actors.
+-> Uses Components attached to Entities.	Uses Actor Components attached to Actors.
+-> Organizes entities in its own hierarchy.	Uses the Actor system's own organization.
+-> Primary focus of this course.		Used as little as possible in this course.
+
+Important points:
+- A level can contain both Actors and Entities.
+- The two systems are somewhat separated.
+- He recommends keeping functionality primarily within one system rather than unnecessarily mixing them.
+- UEFN built-in devices are mostly based on the Actor system.
+- The course minimizes built-in devices and doesn't create Verse-authored devices.
+
+Don't confuse Scene Graph Components with traditional UE5 Actor Components.
+They serve related architectural purposes but belong to different systems.
+
+9. The most important architectural principle: Modularity
+The instructor considers Scene Graph a powerful architecture because it encourages modular gameplay programming.
+
+Core principles:
+1. Every component should have one specific responsibility.
+2. Avoid giving a component too many responsibilities.
+3. Isolate different capabilities into separate components.
+4. Make components reusable.
+5. Combine components to create different behaviors.
+6. Avoid unnecessary dependencies between components.
+
+Think of components as Lego pieces: each has its own functionality, but combining them creates more complex systems.
+This is the architectural philosophy we'll see throughout the course.
+
+10. Essential terminology
+
+These are the terms I'd prioritize remembering for future lessons and technical interviews.
+
+-> Term	Remember
+-> ECS			Entity Component System
+-> Simulation Entity	Root of the Scene Graph
+-> Owning Entity	Entity associated with a component
+-> Ancestor		Parent or higher-level entity
+-> Descendant		Child or lower-level entity
+-> Prefab		Reusable entity hierarchy
+-> Component		Provides data and functionality
+-> Override		Customization of a prefab instance
+-> Runtime Creation	Creating entities during gameplay
+-> Modularity		Separating functionality into reusable components
+
+
+
